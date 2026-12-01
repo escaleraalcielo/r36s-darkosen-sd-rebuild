@@ -203,3 +203,28 @@ The card was inserted into the R36S and powered on.
 The console successfully booted and began the firmware's first-boot expansion process. That process expands the root filesystem and recreates/expands `EASYROMS` across the remaining space on the card, with reboots as part of installation.
 
 See [first-boot.md](first-boot.md) for the operational details.
+
+## 10. ROM restoration
+
+After the new installation had booted, a separate already-populated SD card was connected through a USB adapter. This was not the failing original card.
+
+The copy direction was verified before transferring:
+
+```text
+source:       USB card EASYROMS partition
+destination:  new dArkOS card EASYROMS partition
+```
+
+A stale read-only FUSE mount left over from the earlier recovery attempt was removed before mounting the real destination partition. This mattered because the stale mount could otherwise have shown misleading contents and was not writable.
+
+The transfer used `rsync` in merge mode, without deleting destination-side template files:
+
+```text
+files transferred: 8,425 regular files
+transferred data:  35.48 GB
+deleted files:     0
+```
+
+After completion, the same `rsync` comparison was run again in dry-run mode and reported zero differences. Both cards also reported the same approximate usage: 34 GB used on each `EASYROMS` filesystem.
+
+All partitions on both cards were then synced and cleanly unmounted.
