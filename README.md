@@ -78,6 +78,14 @@ to the root of the `BOOT` partition.
 
 No Windows machine or `.bat` execution was required.
 
+## Update behavior
+
+The installed `11112026` image is the final 4.4-kernel dArkOSen release. Its upstream release notes state that OTA updates are deliberately disabled because the later 5.10-kernel migration may break some devices and should be a deliberate installation decision.
+
+Consequently, a fresh installation does not expose a normal “check for updates” action. The later `debloat` release is only a cleanup script for systems that accumulated older update files; it is not a newer firmware image and is unnecessary on this fresh installation.
+
+For future firmware, monitor the upstream [dArkOSen-R36S releases](https://github.com/djparentx/dArkOSen-R36S/releases) rather than expecting the console's menu to update this image automatically.
+
 ## Repository contents
 
 - [`docs/rebuild-log.md`](docs/rebuild-log.md) — chronological record of what was done and verified
