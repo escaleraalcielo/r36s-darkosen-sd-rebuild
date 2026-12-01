@@ -1,0 +1,25 @@
+# Firmware and disk images
+*.img
+*.img.xz
+*.7z
+*.7z.*
+*.zip
+*.tar
+*.tar.*
+
+# ROMs and copyrighted game content
+roms/
+ROMS/
+EASYROMS/
+*.rom
+*.iso
+*.chd
+*.bin
+*.cue
+
+# Local backups and machine-specific artifacts
+backup/
+*.dtb
+*.dts
+*.log
+.DS_Store
